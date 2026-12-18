@@ -1,46 +1,16 @@
-import axios from "axios";
 
-const API = axios.create({
-  baseURL: "https://chat-app-backend-qxwy.onrender.com/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
+import { io } from "socket.io-client";
 
-API.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+const SOCKET_URL = "https://chat-app-backend-qxwy.onrender.com";
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  return config;
-});
-
-// Create Profile
-export const createProfile = (data) =>
-  API.post("/create-profile", data);
-
-// Login
-export const loginUser = (data) =>
-  API.post("/login", data);
-
-// Get Users
-export const getUsers = () =>
-  API.get("/users");
-
-// Get Profile
-export const getProfile = () =>
-  API.get("/profile");
-
-// Get Conversations
-export const getConversations = () =>
-  API.get("/messages/conversations");
-
-// Get Messages
-export const getMessages = (userId) =>
-  API.get(`/messages/${userId}`);
-
-// Send Message
-export const sendMessage = (userId, data) =>
-  API.post(`/messages/${userId}`, data);
+export const createSocket = (token) => {
+  return io(SOCKET_URL, {
+    auth: {
+      token,
+    },
+    transports: ["websocket", "polling"],
+    reconnection: true,
+    reconnectionAttempts: 10,
+    reconnectionDelay: 1000,
+  });
+};
