@@ -5,6 +5,7 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import Sidebar from "./components/Sidebar";
 import ChatWindow from "./components/ChatWindow";
+import "./App.css";
 
 import {
   getUsers,
